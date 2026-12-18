@@ -1,31 +1,31 @@
 # Campus Clubs
 
-Campus Clubs is a university club portal built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**. It provides a starting point for students to explore campus clubs and for council users to access club-management pages.
+Campus Clubs is a university club portal built with Next.js, TypeScript, and Tailwind CSS. It provides a platform for students to explore campus clubs and allows authorized student council members to access club management pages.
 
-> **Project status:** This repository is under active development. Club and user data currently include demo/mock data; do not treat the current authentication or data layer as production-ready.
+> **Project Status:** This project is under active development. Club and user data currently use demo/mock data. The authentication and data layers are intended for demonstration purposes and are not production-ready.
 
-## Current features
+## Current Features
 
-- Club directory data for Robotics Club, Debate Society, Photography Club, and Hiking Club.
-- Club information organized into **About**, **Events**, and **Members** sections.
-- Application routes for authentication and council/admin pages.
-- A demo login flow and role checks used by the current prototype.
+- **Project Setup & Documentation:** Established the initial Campus Clubs project structure and added project documentation.
+- **Homepage & Shared Layout:** Implemented a redesigned homepage with shared navigation and consistent styling.
+- **Club Pages & Navigation:** Added individual club pages with About, Events, and Members tabs.
+- **Event Details:** Implemented dedicated pages for individual club events.
+- **Error Handling:** Added a custom "Club Not Found" page for invalid club URLs.
+- **Authentication:** Implemented a simple login system using predefined Member and Admin accounts with cookie-based sessions, without requiring a database.
+- **Protected Admin Dashboard:** Added `/admin`, `/admin/clubs`, and `/admin/events` routes with a shared admin sidebar. Authenticated council members are intended to access these pages, while authenticated users visiting `/login` are redirected to `/admin`.
 
-Some areas are not complete yet. In particular, the registration form does not currently submit a registration action. The homepage and project metadata are also being updated from the default Next.js starter content.
-
-## Tech stack
+## Tech Stack
 
 - [Next.js](https://nextjs.org/) 16
-- [React](https://react.dev/) 19
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/) 4
 - ESLint
 
-## Getting started
+## Getting Started
 
 ### Prerequisites
 
-- Node.js (use a current supported LTS release)
+- Node.js (a current supported LTS release)
 - npm
 
 ### Installation
@@ -38,7 +38,7 @@ cd campus-clubs-2026
 npm install
 ```
 
-### Run the development server
+### Run the Development Server
 
 ```bash
 npm run dev
@@ -46,16 +46,16 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Available scripts
+### Available Scripts
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start the local development server |
+| `npm run dev` | Start the development server |
 | `npm run build` | Create a production build |
-| `npm run start` | Start the production server (after building) |
+| `npm run start` | Start the production server after building |
 | `npm run lint` | Run ESLint |
 
-## Project structure
+## Project Structure
 
 ```text
 app/          Next.js routes, layouts, and server actions
@@ -64,33 +64,30 @@ lib/          Demo data and application helpers
 public/       Static assets
 ```
 
-## Data and authentication note
+## Data and Authentication
 
-The current prototype uses hard-coded sample club and user data. Authentication helpers are intended for demonstration and development only. Replace these with a secure authentication provider and persistent database before deploying for real users. Never store real passwords in source code.
+The current prototype uses hard-coded sample club and user data. Authentication is implemented using predefined accounts and cookie-based sessions.
+
+These mechanisms are intended for development and demonstration only. Before deploying for real users, replace the demo authentication with a secure authentication solution and use a persistent database. Never store real passwords in source code.
 
 ## Deployment
 
-**Live deployment:** Not yet confirmed.
+**Live Deployment:** Not yet available.
 
+## Development and Testing
 
-
-## Development and testing
-
-Before submitting changes, run:
+Before submitting changes, run the following commands:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-Automated tests are not configured in the repository yet; adding basic component and page tests is part of the planned improvements.
+Automated tests are not configured in the repository yet. Adding basic component and page tests is a planned improvement.
 
 ## Contributing
 
-1. Create a focused branch for your change.
-2. Keep commits small and use descriptive messages (for example, `docs: improve project README`).
-3. Run linting and the production build before opening a pull request.
+1. Create a focused branch for your changes.
+2. Keep commits small and use descriptive commit messages (e.g., `docs: improve project README`).
+3. Run linting and the production build before submitting a pull request.
 
-1. Create a focused branch for your change.
-2. Keep commits small and use descriptive messages (for example, `docs: improve project README`).
-3. Run linting and the production build before opening a pull request.
