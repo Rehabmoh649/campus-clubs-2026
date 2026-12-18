@@ -13,6 +13,31 @@ Campus Clubs is a university club portal built with Next.js, TypeScript, and Tai
 - **Error Handling:** Added a custom "Club Not Found" page for invalid club URLs.
 - **Authentication:** Implemented a simple login system using predefined Member and Admin accounts with cookie-based sessions, without requiring a database.
 - **Protected Admin Dashboard:** Added `/admin`, `/admin/clubs`, and `/admin/events` routes with a shared admin sidebar. Authenticated council members are intended to access these pages, while authenticated users visiting `/login` are redirected to `/admin`.
+-Automated Testing using Playwright
+
+
+## Automated Testing
+
+The project uses **Playwright** for end-to-end testing.
+
+The current test suite covers:
+
+- Homepage content and navigation.
+- Display of all available clubs.
+- Club details and navigation tabs.
+- Handling of unknown club URLs.
+- Member login and redirection to the admin dashboard.
+- Protection of admin routes against unauthenticated users.
+
+Run the tests using:
+
+```bash
+npx playwright test --project=chromium
+```
+
+All six tests currently pass successfully in Chromium.
+
+
 
 ## Tech Stack
 
