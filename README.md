@@ -16,29 +16,6 @@ Campus Clubs is a university club portal built with Next.js, TypeScript, and Tai
 -Automated Testing using Playwright
 
 
-## Automated Testing
-
-The project uses **Playwright** for end-to-end testing.
-
-The current test suite covers:
-
-- Homepage content and navigation.
-- Display of all available clubs.
-- Club details and navigation tabs.
-- Handling of unknown club URLs.
-- Member login and redirection to the admin dashboard.
-- Protection of admin routes against unauthenticated users.
-
-Run the tests using:
-
-```bash
-npx playwright test --project=chromium
-```
-
-All six tests currently pass successfully in Chromium.
-
-
-
 ## Tech Stack
 
 - [Next.js](https://nextjs.org/) 16
@@ -109,6 +86,28 @@ npm run build
 ```
 
 Automated tests are not configured in the repository yet. Adding basic component and page tests is a planned improvement.
+
+
+## Automated Testing
+
+The project uses **Playwright** for end-to-end testing.
+
+The current test suite covers:
+
+- Homepage content and navigation.
+- Display of all available clubs.
+- Club details and navigation tabs.
+- Handling of unknown club URLs.
+- Member login and redirection to the admin dashboard.
+- Protection of admin routes against unauthenticated users.
+
+Run the tests using:
+
+```bash
+npx playwright test --project=chromium
+```
+
+All six tests currently pass successfully in Chromium.
 
 ## Contributing
 
