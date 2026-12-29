@@ -1,5 +1,5 @@
 import Link from "next/link";
-
+import { registerAction } from "./actions";
 export default function RegisterPage() {
     return (
         <div className="space-y-6">
@@ -12,7 +12,7 @@ export default function RegisterPage() {
                 </p>
             </div>
 
-            <form className="space-y-4">
+            <form action={registerAction} className="space-y-4">
                 <div>
                     <label
                         htmlFor="name"
@@ -64,9 +64,12 @@ export default function RegisterPage() {
                     />
                 </div>
 
+                <p className="text-sm text-amber-700">Registration is coming soon.</p>
+
                 <button
                     type="submit"
-                    className="w-full rounded-lg bg-indigo-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-900"
+                    disabled
+                    className="w-full rounded-lg bg-indigo-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-900 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     Create Account
                 </button>
