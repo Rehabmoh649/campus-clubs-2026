@@ -1,12 +1,13 @@
-
 "use server";
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { users } from "@/lib/users";
-import { SESSION_DURATION } from "@/lib/auth";
-
-const COOKIE_NAME = "council_session";
+import {
+    COOKIE_NAME,
+    SESSION_DURATION,
+    createSessionToken,
+} from "@/lib/auth";
 
 export async function loginAction(formData: FormData) {
     const email = String(formData.get("email") ?? "")
@@ -29,9 +30,11 @@ export async function loginAction(formData: FormData) {
         redirect("/login?error=invalid");
     }
 
+    const token = await createSessionToken(user.id);
+
     const cookieStore = await cookies();
 
-    cookieStore.set(COOKIE_NAME, user.id, {
+    cookieStore.set(COOKIE_NAME, token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
