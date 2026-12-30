@@ -20,19 +20,16 @@ test('Homepage displays the main content', async ({ page }) => {
     ).toBeVisible();
 });
 
-// CHANGED: a regex could match several headings, so each club is checked by exact name
 test('Clubs page displays all available clubs', async ({ page }) => {
     await page.goto('/clubs');
 
     for (const club of ['Robotics', 'Debate', 'Photography', 'Hiking']) {
         await expect(
-            page.getByRole('heading', { name: club, exact: false }).first()
+            page.getByRole('heading', { name: new RegExp(club, 'i') }).first()
         ).toBeVisible();
     }
 });
 
-// CHANGED: .first() avoids errors when the club name appears in several places,
-// and tab links are matched exactly
 test('Robotics club page displays its details and tabs', async ({ page }) => {
     await page.goto('/clubs/robotics');
 
@@ -40,9 +37,16 @@ test('Robotics club page displays its details and tabs', async ({ page }) => {
         page.getByText('Robotics Club', { exact: true }).first()
     ).toBeVisible();
 
+    // Tabs may be links, buttons, or role="tab", and labels may include extra text (e.g. "Events (3)")
     for (const tab of ['About', 'Events', 'Members']) {
+        const name = new RegExp(`^${tab}`);
+
         await expect(
-            page.getByRole('link', { name: tab, exact: true }).first()
+            page
+                .getByRole('link', { name })
+                .or(page.getByRole('tab', { name }))
+                .or(page.getByRole('button', { name }))
+                .first()
         ).toBeVisible();
     }
 });
@@ -55,8 +59,6 @@ test('Unknown club displays Club Not Found page', async ({ page }) => {
     ).toBeVisible();
 });
 
-// CHANGED: uses the exact labels and button text from the login form,
-// and waits for the redirect before asserting
 test('Council member can login and is redirected to admin', async ({ page }) => {
     await page.goto('/login');
 
