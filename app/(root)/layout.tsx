@@ -1,6 +1,11 @@
 
+import { Metadata } from "next";
 import Link from "next/link";
 
+export const metadata: Metadata = {
+    title: "Campus Clubs 2026",
+    description: "Discover and join clubs across campus.",
+};
 export default function RootLayout({
     children,
 }: Readonly<{
