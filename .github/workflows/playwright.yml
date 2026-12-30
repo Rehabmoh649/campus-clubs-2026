@@ -1,4 +1,3 @@
-
 name: Playwright Tests
 
 on:
@@ -28,8 +27,19 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Check SESSION_SECRET
+        run: |
+          if [ -z "$SESSION_SECRET" ]; then
+            echo "::error::SESSION_SECRET secret is empty or not set"
+            exit 1
+          fi
+        env:
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+
       - name: Run Playwright Tests
         run: npx playwright test --project=chromium
+        env:
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
 
       - name: Upload Playwright Report
         if: always()
