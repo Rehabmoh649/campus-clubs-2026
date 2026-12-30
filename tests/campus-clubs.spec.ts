@@ -60,15 +60,20 @@ test('Unknown club displays Club Not Found page', async ({ page }) => {
 });
 
 test('Council member can login and is redirected to admin', async ({ page }) => {
-    await page.goto('/login');
+    const response = await page.goto('/login');
+    expect(response?.status(), 'Expected /login to exist').toBe(200);
+
+    await page.waitForLoadState('networkidle');
 
     await page.getByLabel('University Email').fill('member@university.edu');
     await page.getByLabel('Password', { exact: true }).fill('change-me');
 
-    await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+    const submit = page.getByRole('button', { name: 'Sign In', exact: true });
+    await expect(submit).toBeEnabled();
+    await submit.click();
 
-    await page.waitForURL(/\/admin$/, { timeout: 15000 });
-    await expect(page).toHaveURL(/\/admin$/);
+    await expect(page).not.toHaveURL(/error=invalid/, { timeout: 15000 });
+    await expect(page).toHaveURL(/\/admin$/, { timeout: 15000 });
 });
 
 test('Unauthenticated user is redirected from admin to login', async ({ page }) => {
